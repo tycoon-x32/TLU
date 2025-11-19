@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Troubleshooting - LEE UNIVERSITY</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --jet-black: #0a0a0a; --dark-grey: #1a1a1a; --orange-primary: #ff6b35; --light-tan: #8b8680; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: var(--jet-black); color: #e5e5e5; }
+        header { background-color: rgba(10, 10, 10, 0.95); border-bottom: 1px solid rgba(255, 107, 53, 0.2); position: sticky; top: 0; z-index: 1000; }
+        nav { max-width: 1200px; margin: 0 auto; padding: 1rem 1.5rem; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: inherit; }
+        .logo-icon { background: linear-gradient(135deg, var(--orange-primary), #dc2626); padding: 0.5rem; border-radius: 0.5rem; }
+        .logo-text { font-size: 1.25rem; font-weight: 700; color: var(--orange-primary); }
+        .nav-links { display: flex; align-items: center; gap: 2rem; }
+        .nav-link { color: var(--light-tan); text-decoration: none; cursor: pointer; }
+        .nav-link:hover { color: var(--orange-primary); }
+        .cta-button { background: linear-gradient(135deg, var(--orange-primary), #dc2626); color: white; padding: 0.6rem 1.5rem; border-radius: 0.5rem; border: none; cursor: pointer; }
+        .mobile-menu-btn { display: none; background: none; border: none; color: var(--orange-primary); font-size: 1.5rem; cursor: pointer; }
+        .mobile-menu { display: none; flex-direction: column; gap: 1rem; padding: 1rem 0; border-top: 1px solid rgba(255, 107, 53, 0.2); }
+        .mobile-menu.active { display: flex; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+        .page-header { background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(220, 38, 38, 0.05)); border-bottom: 1px solid rgba(255, 107, 53, 0.2); padding: 3rem 0; margin-bottom: 2rem; }
+        .page-header h1 { font-size: 2.5rem; color: var(--orange-primary); }
+        .breadcrumb { margin: 1.5rem 0; font-size: 0.9rem; color: #4a4a4a; }
+        .breadcrumb a { color: #4a4a4a; text-decoration: none; }
+        .breadcrumb a:hover { color: var(--orange-primary); }
+        .content-box { background: linear-gradient(135deg, rgba(255, 107, 53, 0.05), rgba(220, 38, 38, 0.03)); border: 1px solid rgba(255, 107, 53, 0.2); padding: 2rem; border-radius: 1rem; margin-bottom: 2rem; }
+        .issue { background: rgba(255, 107, 53, 0.08); border-left: 4px solid var(--orange-primary); padding: 1.5rem; margin-bottom: 1rem; border-radius: 0.5rem; }
+        .issue h3 { color: var(--orange-primary); margin-bottom: 0.5rem; }
+        .issue p { color: var(--light-tan); }
+        footer { background-color: var(--dark-grey); border-top: 1px solid rgba(255, 107, 53, 0.2); margin-top: 4rem; padding: 3rem 0 1.5rem; }
+        @media (max-width: 768px) { .nav-links { display: none; } .mobile-menu-btn { display: block; } }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <a href="../index.html" class="logo">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 24 24" fill="white" style="width: 1.5rem; height: 1.5rem;">
+                            <path d="M12 3L1 9L12 15L21 10.09V17H23V9M5 13.18V17.18L12 21L19 17.18V13.18L12 17L5 13.18Z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="logo-text">LEE UNIVERSITY</div>
+                    </div>
+                </a>
+                <div class="nav-links">
+                    <a class="nav-link" href="../index.html">Home</a>
+                    <a class="nav-link" href="../support.html">Support</a>
+                    <a class="cta-button" href="../index.html">Back to App</a>
+                </div>
+                <button class="mobile-menu-btn" onclick="document.getElementById('mobileMenu').classList.toggle('active')">☰</button>
+            </div>
+            <div class="mobile-menu" id="mobileMenu">
+                <a class="nav-link" href="../index.html">Home</a>
+                <a class="nav-link" href="../support.html">Support</a>
+                <a class="cta-button" href="../index.html">Back to App</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="../index.html">Home</a> / <a href="../support.html">Support</a> / <span style="color: var(--orange-primary);">Troubleshooting</span>
+        </div>
+    </div>
+
+    <div class="page-header">
+        <div class="container">
+            <h1>Troubleshooting Guide</h1>
+            <p>Solutions to common technical issues</p>
+        </div>
+    </div>
+
+    <main class="container">
+        <div class="content-box">
+            <h2 style="color: var(--orange-primary); margin-bottom: 1.5rem;">Account & Login Issues</h2>
+            <div class="issue">
+                <h3>Can't Log In</h3>
+                <p>✓ Check your internet connection<br>✓ Clear browser cookies/cache<br>✓ Try incognito/private mode<br>✓ Use password reset if needed</p>
+            </div>
+            <div class="issue">
+                <h3>Forgot Password</h3>
+                <p>Click "Forgot Password" on login page. Check your email (including spam folder) for reset link. Click the link and create new password.</p>
+            </div>
+            <div class="issue">
+                <h3>Account Locked</h3>
+                <p>Too many failed login attempts? Your account is temporarily locked for security. Try again after 15 minutes or reset your password.</p>
+            </div>
+        </div>
+
+        <div class="content-box">
+            <h2 style="color: var(--orange-primary); margin-bottom: 1.5rem;">Course Access Issues</h2>
+            <div class="issue">
+                <h3>Can't Access Course Content</h3>
+                <p>✓ Refresh the page<br>✓ Check your subscription is active<br>✓ Clear cache and reload<br>✓ Try different browser</p>
+            </div>
+            <div class="issue">
+                <h3>Lessons Not Loading</h3>
+                <p>✓ Check your internet speed<br>✓ Disable ad blockers<br>✓ Try 3G/4G instead of WiFi<br>✓ Contact support if issue persists</p>
+            </div>
+            <div class="issue">
+                <h3>Progress Not Saving</h3>
+                <p>Make sure JavaScript is enabled in browser settings. Check your internet connection. Refresh page to sync progress.</p>
+            </div>
+        </div>
+
+        <div class="content-box">
+            <h2 style="color: var(--orange-primary); margin-bottom: 1.5rem;">Browser & Device Issues</h2>
+            <div class="issue">
+                <h3>Slow Performance</h3>
+                <p>✓ Close unnecessary browser tabs<br>✓ Clear browser cache<br>✓ Disable extensions<br>✓ Check your internet speed</p>
+            </div>
+            <div class="issue">
+                <h3>Mobile App Not Working</h3>
+                <p>✓ Reinstall the app<br>✓ Update your browser<br>✓ Clear app cache<br>✓ Restart your device</p>
+            </div>
+            <div class="issue">
+                <h3>Unsupported Browser</h3>
+                <p>Use Chrome, Firefox, Safari, or Edge for best experience. Update to the latest version of your browser.</p>
+            </div>
+        </div>
+
+        <div class="content-box">
+            <h2 style="color: var(--orange-primary); margin-bottom: 1rem;">Still Having Issues?</h2>
+            <p style="color: var(--light-tan);">Contact our support team:<br>📞 <a href="tel:0708623801" style="color: var(--orange-primary);">0708 623 801</a> | 📧 <a href="mailto:support@leeuniversity.com" style="color: var(--orange-primary);">support@leeuniversity.com</a></p>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container" style="text-align: center; padding: 2rem 0; border-top: 1px solid rgba(255, 107, 53, 0.2);">
+            <p style="color: #4a4a4a;">© 2026 Lee University. Building the future, one skill at a time.</p>
+        </div>
+    </footer>
+</body>
+</html>

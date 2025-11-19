@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Features - LEE UNIVERSITY</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --jet-black: #0a0a0a; --orange-primary: #ff6b35; --light-tan: #8b8680; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: var(--jet-black); color: #e5e5e5; }
+        header { background-color: rgba(10, 10, 10, 0.95); border-bottom: 1px solid rgba(255, 107, 53, 0.2); position: sticky; top: 0; }
+        nav { max-width: 1200px; margin: 0 auto; padding: 1rem 1.5rem; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: inherit; }
+        .logo-text { font-size: 1.25rem; font-weight: 700; color: var(--orange-primary); }
+        .nav-links { display: flex; align-items: center; gap: 2rem; }
+        .nav-link { color: var(--light-tan); text-decoration: none; }
+        .nav-link:hover { color: var(--orange-primary); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+        .page-header { background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(220, 38, 38, 0.05)); border-bottom: 1px solid rgba(255, 107, 53, 0.2); padding: 3rem 0; margin-bottom: 2rem; }
+        .page-header h1 { font-size: 2.5rem; color: var(--orange-primary); }
+        .content-box { background: linear-gradient(135deg, rgba(255, 107, 53, 0.05), rgba(220, 38, 38, 0.03)); border: 1px solid rgba(255, 107, 53, 0.2); padding: 2rem; border-radius: 1rem; margin-bottom: 2rem; }
+        .content-box h2 { color: var(--orange-primary); margin-bottom: 1rem; }
+        .feature { background: rgba(255, 107, 53, 0.08); border-left: 4px solid var(--orange-primary); padding: 1.5rem; margin-bottom: 1rem; }
+        footer { background-color: #1a1a1a; border-top: 1px solid rgba(255, 107, 53, 0.2); margin-top: 4rem; padding: 2rem 0; text-align: center; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <a href="../index.html" class="logo">
+                    <div class="logo-text">LEE UNIVERSITY</div>
+                </a>
+                <div class="nav-links">
+                    <a class="nav-link" href="../index.html">Home</a>
+                    <a class="nav-link" href="../support.html">Support</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>App Features</h1>
+            <p>Learn about Lee University's Progressive Web App capabilities</p>
+        </div>
+    </div>
+
+    <main class="container">
+        <div class="content-box">
+            <h2>📱 Progressive Web App (PWA)</h2>
+            <p style="color: var(--light-tan); margin-bottom: 1rem;">Lee University is a PWA, meaning you can install it like a native app on any device!</p>
+            <div class="feature">
+                <h3 style="color: var(--orange-primary);">How to Install</h3>
+                <p style="color: var(--light-tan);">1. Visit leeuniversity.com on your phone<br>2. Look for "Install" prompt (varies by browser)<br>3. Tap "Add to Home Screen" or "Install App"<br>4. Access Lee University just like any other app!</p>
+            </div>
+        </div>
+
+        <div class="content-box">
+            <h2>✨ PWA Features</h2>
+            <div class="feature">
+                <h3 style="color: var(--orange-primary);">📴 Offline Access</h3>
+                <p style="color: var(--light-tan);">Download lessons and access them without internet. Perfect for studying on the go!</p>
+            </div>
+            <div class="feature">
+                <h3 style="color: var(--orange-primary);">⚡ Lightning Fast</h3>
+                <p style="color: var(--light-tan);">Instant loading and smooth performance, even on slower connections.</p>
+            </div>
+            <div class="feature">
+                <h3 style="color: var(--orange-primary);">🔄 Auto-Sync</h3>
+                <p style="color: var(--light-tan);">Your progress syncs automatically when you reconnect to the internet.</p>
+            </div>
+            <div class="feature">
+                <h3 style="color: var(--orange-primary);">📲 Home Screen Icon</h3>
+                <p style="color: var(--light-tan);">Access Lee University with a single tap from your home screen.</p>
+            </div>
+        </div>
+
+        <div class="content-box">
+            <h2>Browser Support</h2>
+            <p style="color: var(--light-tan);">✓ Chrome/Edge - Full PWA support<br>✓ Safari - App installation available<br>✓ Firefox - Full support<br>✓ All modern browsers</p>
+        </div>
+    </main>
+
+    <footer>
+        <p style="color: #4a4a4a;">© 2026 Lee University</p>
+    </footer>
+</body>
+</html>

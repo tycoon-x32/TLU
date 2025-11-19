@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Getting Started - LEE UNIVERSITY</title>
+    <link rel="stylesheet" href="../styles.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --jet-black: #0a0a0a; --dark-grey: #1a1a1a; --medium-grey: #2a2a2a;
+            --grey-tan: #4a4a4a; --light-tan: #8b8680; --orange-primary: #ff6b35;
+            --orange-secondary: #ff8c42; --red-accent: #dc2626;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--jet-black); color: #e5e5e5; line-height: 1.6;
+        }
+        header {
+            background-color: rgba(10, 10, 10, 0.95);
+            border-bottom: 1px solid rgba(255, 107, 53, 0.2);
+            position: sticky; top: 0; z-index: 1000; backdrop-filter: blur(10px);
+        }
+        nav { max-width: 1200px; margin: 0 auto; padding: 1rem 1.5rem; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: 0.75rem; cursor: pointer; text-decoration: none; color: inherit; }
+        .logo-icon { background: linear-gradient(135deg, var(--orange-primary), var(--red-accent)); padding: 0.5rem; border-radius: 0.5rem; }
+        .logo-text { font-size: 1.25rem; font-weight: 700; color: var(--orange-primary); }
+        .logo-subtext { font-size: 0.75rem; color: var(--orange-secondary); opacity: 0.8; }
+        .nav-links { display: flex; align-items: center; gap: 2rem; }
+        .nav-link { color: var(--light-tan); text-decoration: none; transition: color 0.3s; cursor: pointer; font-size: 0.95rem; }
+        .nav-link:hover { color: var(--orange-primary); }
+        .cta-button {
+            background: linear-gradient(135deg, var(--orange-primary), var(--red-accent));
+            color: white; padding: 0.6rem 1.5rem; border-radius: 0.5rem; text-decoration: none;
+            transition: all 0.3s; border: none; cursor: pointer;
+        }
+        .cta-button:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3); }
+        .mobile-menu-btn { display: none; background: none; border: none; color: var(--orange-primary); font-size: 1.5rem; cursor: pointer; }
+        .mobile-menu { display: none; flex-direction: column; gap: 1rem; padding: 1rem 0; border-top: 1px solid rgba(255, 107, 53, 0.2); margin-top: 1rem; }
+        .mobile-menu.active { display: flex; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+        .page-header {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(220, 38, 38, 0.05));
+            border-bottom: 1px solid rgba(255, 107, 53, 0.2);
+            padding: 3rem 0; margin-bottom: 2rem;
+        }
+        .page-header h1 { font-size: 2.5rem; color: var(--orange-primary); margin-bottom: 0.5rem; }
+        .page-header p { color: var(--light-tan); font-size: 1.1rem; }
+        .breadcrumb { margin: 1.5rem 0; font-size: 0.9rem; color: var(--grey-tan); }
+        .breadcrumb a { color: var(--grey-tan); text-decoration: none; }
+        .breadcrumb a:hover { color: var(--orange-primary); }
+        .content-box {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.05), rgba(220, 38, 38, 0.03));
+            border: 1px solid rgba(255, 107, 53, 0.2); padding: 2rem; border-radius: 1rem; margin-bottom: 2rem;
+        }
+        .step { background: rgba(255, 107, 53, 0.08); border-left: 4px solid var(--orange-primary); padding: 1.5rem; margin-bottom: 1rem; border-radius: 0.5rem; }
+        .step h3 { color: var(--orange-primary); margin-bottom: 0.5rem; }
+        .step p { color: var(--light-tan); }
+        footer {
+            background-color: var(--dark-grey); border-top: 1px solid rgba(255, 107, 53, 0.2);
+            margin-top: 4rem; padding: 3rem 0 1.5rem;
+        }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-bottom: 2rem; }
+        .footer-section h3 { color: var(--orange-primary); font-size: 1.1rem; margin-bottom: 1rem; }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 0.5rem; }
+        .footer-links a { color: var(--grey-tan); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; cursor: pointer; }
+        .footer-links a:hover { color: var(--orange-primary); }
+        .footer-bottom { border-top: 1px solid rgba(255, 107, 53, 0.2); padding-top: 1.5rem; text-align: center; color: var(--grey-tan); font-size: 0.9rem; }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-menu-btn { display: block; }
+            .page-header h1 { font-size: 1.75rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <a href="../index.html" class="logo">
+                    <div class="logo-icon">
+                        <svg class="icon" viewBox="0 0 24 24" fill="white" style="width: 1.5rem; height: 1.5rem;">
+                            <path d="M12 3L1 9L12 15L21 10.09V17H23V9M5 13.18V17.18L12 21L19 17.18V13.18L12 17L5 13.18Z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="logo-text">LEE UNIVERSITY</div>
+                        <div class="logo-subtext">uture-proof skills for the generation that refuses to settle</div>
+                    </div>
+                </a>
+                <div class="nav-links">
+                    <a class="nav-link" href="../index.html">Home</a>
+                    <a class="nav-link" href="../support.html">Support</a>
+                    <a class="nav-link" href="../faq.html">FAQ</a>
+                    <a class="nav-link" href="../contact.html">Contact</a>
+                    <a class="cta-button" href="../index.html">Back to App</a>
+                </div>
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+            </div>
+            <div class="mobile-menu" id="mobileMenu">
+                <a class="nav-link" href="../index.html">Home</a>
+                <a class="nav-link" href="../support.html">Support</a>
+                <a class="nav-link" href="../faq.html">FAQ</a>
+                <a class="nav-link" href="../contact.html">Contact</a>
+                <a class="cta-button" href="../index.html">Back to App</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="../index.html">Home</a> / <a href="../support.html">Support</a> / <span style="color: var(--orange-primary);">Getting Started</span>
+        </div>
+    </div>
+
+    <div class="page-header">
+        <div class="container">
+            <h1>Getting Started with Lee University</h1>
+            <p>Your complete guide to setting up your account and starting your first course</p>
+        </div>
+    </div>
+
+    <main class="container">
+        <div class="content-box">
+            <h2 style="color: var(--orange-primary); margin-bottom: 1.5rem;">Create Your Account</h2>
+            <div class="step">
+                <h3>Step 1: Sign Up</h3>
+                <p>Visit our home page and click "Start Free Course". Enter your email address and create a strong password.</p>
+            </div>
+            <div class="step">
+                <h3>Step 2: Verify Email</h3>
+                <p>Check your email inbox for a verification link from Lee University. Click it to confirm your account.</p>
+            </div>
+            <div class="step">
+                <h3>Step 3: Complete Profile</h3>
+                <p>Add your name, learning goals, and preferred learning pace. This helps us personalize your experience.</p>
+            </div>
+        </div>
+
+        <div class="content-box">
+            <h2 style="color: var(--orange-primary); margin-bottom: 1.5rem;">Start Your First Course</h2>
+            <div class="step">
+                <h3>Free HTML Course</h3>
+                <p>Begin with our comprehensive HTML Essentials course. It's completely free and teaches you the foundation of web development.</p>
+            </div>
+            <div class="step">
+                <h3>Explore Your Dashboard</h3>
+                <p>Your dashboard shows your progress, courses, and learning streak. Track your achievements as you grow!</p>
+            </div>
+            <div class="step">
+                <h3>Follow the Curriculum</h3>
+                <p>Each course is divided into topics. Each topic has lessons with theory, practical exercises, and projects.</p>
+            </div>
+        </div>
+
+        <div class="content-box">
+            <h2 style="color: var(--orange-primary); margin-bottom: 1.5rem;">Navigate Lessons</h2>
+            <p style="color: var(--light-tan); margin-bottom: 1rem;">Here's what you'll find in each lesson:</p>
+            <ul style="color: var(--light-tan); margin-left: 1.5rem; margin-bottom: 1rem;">
+                <li><strong>Theory:</strong> Conceptual explanations and key principles</li>
+                <li><strong>Practical Exercises:</strong> Hands-on tasks to reinforce learning</li>
+                <li><strong>Projects:</strong> Real-world applications to build your portfolio</li>
+                <li><strong>Completion Tracking:</strong> Mark lessons as complete as you progress</li>
+            </ul>
+        </div>
+
+        <div class="content-box">
+            <h2 style="color: var(--orange-primary); margin-bottom: 1.5rem;">Upgrade to Paid Courses</h2>
+            <p style="color: var(--light-tan); margin-bottom: 1rem;">Ready to advance? Check out our paid courses:</p>
+            <ul style="color: var(--light-tan); margin-left: 1.5rem;">
+                <li><strong>CSS Mastery:</strong> KES 400/week - Master modern styling and responsive design</li>
+                <li><strong>JavaScript Track:</strong> KES 500/week - Build interactive web applications</li>
+                <li><strong>Full Stack Pro:</strong> KES 1000/week - Create complete web applications with databases</li>
+                <li><strong>AI Prompt Engineering:</strong> KES 400/week - Leverage AI to 10x your productivity</li>
+            </ul>
+        </div>
+
+        <div class="content-box">
+            <h2 style="color: var(--orange-primary); margin-bottom: 1.5rem;">Tips for Success</h2>
+            <div style="background: rgba(16, 185, 129, 0.1); padding: 1.5rem; border-radius: 0.5rem;">
+                <p style="color: var(--light-tan); margin-bottom: 0.75rem;">✅ <strong>Set a routine:</strong> Dedicate time each day to learning</p>
+                <p style="color: var(--light-tan); margin-bottom: 0.75rem;">✅ <strong>Complete exercises:</strong> Practice is key to mastering skills</p>
+                <p style="color: var(--light-tan); margin-bottom: 0.75rem;">✅ <strong>Join the community:</strong> Connect with other learners</p>
+                <p style="color: var(--light-tan); margin-bottom: 0.75rem;">✅ <strong>Don't skip projects:</strong> Projects build your portfolio</p>
+                <p style="color: var(--light-tan);">✅ <strong>Ask for help:</strong> Contact us if you get stuck</p>
+            </div>
+        </div>
+
+        <div class="content-box">
+            <h2 style="color: var(--orange-primary); margin-bottom: 1rem;">Need Help?</h2>
+            <p style="color: var(--light-tan);">
+                If you encounter any issues during setup, check our <a href="../faq.html" style="color: var(--orange-primary);">FAQ</a> or 
+                <a href="../contact.html" style="color: var(--orange-primary);">contact support</a>. 
+                For urgent issues, call <a href="tel:0708623801" style="color: var(--orange-primary);">0708 623 801</a>.
+            </p>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <div style="color: var(--orange-primary); font-weight: 600; margin-bottom: 0.5rem;">LEE UNIVERSITY</div>
+                    <p style="color: var(--grey-tan); font-size: 0.9rem;">Learn real skills that make real money. From clueless to coded-up in weeks, not semesters.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="../support.html">Support Center</a></li>
+                        <li><a href="../faq.html">FAQ</a></li>
+                        <li><a href="../contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Direct Contact</h3>
+                    <p style="color: var(--grey-tan); font-size: 0.9rem; margin-bottom: 0.5rem;">📞 0708 623 801</p>
+                    <p style="color: var(--grey-tan); font-size: 0.8rem;">Call only when confused or on payment need</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Lee University. Building the future, one skill at a time.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

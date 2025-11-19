@@ -1,0 +1,41 @@
+{
+  "name": "LEE UNIVERSITY - From clueless to coded-up in weeks, not semesters",
+  "short_name": "LEE UNIVERSITY",
+  "description": "Learn real skills that make real money. From clueless to coded-up in weeks, not semesters with Lee University's affordable weekly learning model.",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0a0a0a",
+  "theme_color": "#ff6b35",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%23ff6b35' width='192' height='192'/><text x='50%' y='50%' font-size='80' font-weight='bold' fill='white' text-anchor='middle' dominant-baseline='central'>LU</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect fill='%23ff6b35' width='512' height='512'/><text x='50%' y='50%' font-size='300' font-weight='bold' fill='white' text-anchor='middle' dominant-baseline='central'>LU</text></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%23ff6b35' width='192' height='192' rx='45'/><text x='50%' y='50%' font-size='80' font-weight='bold' fill='white' text-anchor='middle' dominant-baseline='central'>LU</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+  "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 540 720'><rect fill='%230a0a0a' width='540' height='720'/><rect fill='%23ff6b35' y='0' width='540' height='100'/><text x='270' y='50' font-size='24' font-weight='bold' fill='white' text-anchor='middle' dominant-baseline='central'>LEE UNIVERSITY</text><text x='270' y='200' font-size='28' font-weight='bold' fill='%23ff6b35' text-anchor='middle'>From clueless to coded-up in weeks</text><text x='270' y='240' font-size='20' font-weight='bold' fill='%23ff6b35' text-anchor='middle'>not semesters</text><text x='270' y='300' font-size='16' fill='%238b8680' text-anchor='middle'>Learn Real Skills. Make Real Money.</text></svg>",
+      "sizes": "540x720",
+      "type": "image/svg+xml",
+      "form_factor": "narrow"
+    }
+  ],
+  "categories": ["education", "productivity"],
+  "prefer_related_applications": false
+}

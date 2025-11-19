@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - LEE UNIVERSITY</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --jet-black: #0a0a0a;
+            --dark-grey: #1a1a1a;
+            --medium-grey: #2a2a2a;
+            --grey-tan: #4a4a4a;
+            --light-tan: #8b8680;
+            --orange-primary: #ff6b35;
+            --orange-secondary: #ff8c42;
+            --red-accent: #dc2626;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--jet-black);
+            color: #e5e5e5;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: rgba(10, 10, 10, 0.95);
+            border-bottom: 1px solid rgba(255, 107, 53, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .logo-icon {
+            background: linear-gradient(135deg, var(--orange-primary), var(--red-accent));
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--orange-primary);
+        }
+
+        .logo-subtext {
+            font-size: 0.75rem;
+            color: var(--orange-secondary);
+            opacity: 0.8;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--light-tan);
+            text-decoration: none;
+            transition: color 0.3s;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .nav-link:hover {
+            color: var(--orange-primary);
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, var(--orange-primary), var(--red-accent));
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--orange-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-top: 1px solid rgba(255, 107, 53, 0.2);
+            margin-top: 1rem;
+        }
+
+        .mobile-menu.active {
+            display: flex;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(220, 38, 38, 0.05));
+            border-bottom: 1px solid rgba(255, 107, 53, 0.2);
+            padding: 3rem 0;
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: var(--orange-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: var(--light-tan);
+            font-size: 1.1rem;
+        }
+
+        .search-box {
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            background-color: var(--dark-grey);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            border-radius: 0.5rem;
+            color: #e5e5e5;
+            font-size: 1rem;
+        }
+
+        .search-box input::placeholder {
+            color: var(--grey-tan);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--orange-primary);
+            box-shadow: 0 0 0 2px rgba(255, 107, 53, 0.1);
+        }
+
+        .search-box button {
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, var(--orange-primary), var(--red-accent));
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .search-box button:hover {
+            transform: translateY(-2px);
+        }
+
+        .faq-category {
+            margin-bottom: 3rem;
+        }
+
+        .faq-category h2 {
+            color: var(--orange-primary);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid rgba(255, 107, 53, 0.3);
+        }
+
+        .faq-item {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.05), rgba(220, 38, 38, 0.03));
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .faq-item:hover {
+            border-color: rgba(255, 107, 53, 0.5);
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.2);
+        }
+
+        .faq-item.active {
+            border-color: rgba(255, 107, 53, 0.5);
+            box-shadow: 0 4px 16px rgba(255, 107, 53, 0.25);
+        }
+
+        .faq-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .faq-header h3 {
+            color: var(--orange-primary);
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        .faq-toggle {
+            font-size: 1.25rem;
+            transition: transform 0.3s;
+            flex-shrink: 0;
+        }
+
+        .faq-toggle.active {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            display: none;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 107, 53, 0.2);
+            color: var(--light-tan);
+            line-height: 1.8;
+        }
+
+        .faq-answer.active {
+            display: block;
+        }
+
+        .faq-answer a {
+            color: var(--orange-primary);
+            text-decoration: none;
+        }
+
+        .faq-answer a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb {
+            margin: 1.5rem 0;
+            font-size: 0.9rem;
+            color: var(--grey-tan);
+        }
+
+        .breadcrumb a {
+            color: var(--grey-tan);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--orange-primary);
+        }
+
+        footer {
+            background-color: var(--dark-grey);
+            border-top: 1px solid rgba(255, 107, 53, 0.2);
+            margin-top: 4rem;
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--orange-primary);
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: var(--grey-tan);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .footer-links a:hover {
+            color: var(--orange-primary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 107, 53, 0.2);
+            padding-top: 1.5rem;
+            text-align: center;
+            color: var(--grey-tan);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .page-header h1 {
+                font-size: 1.75rem;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .faq-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .faq-toggle {
+                align-self: flex-end;
+                margin-top: -2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="nav-container">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <svg class="icon" viewBox="0 0 24 24" fill="white" style="width: 1.5rem; height: 1.5rem;">
+                            <path d="M12 3L1 9L12 15L21 10.09V17H23V9M5 13.18V17.18L12 21L19 17.18V13.18L12 17L5 13.18Z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="logo-text">LEE UNIVERSITY</div>
+                        <div class="logo-subtext">uture-proof skills for the generation that refuses to settle</div>
+                    </div>
+                </a>
+
+                <div class="nav-links">
+                    <a class="nav-link" href="index.html">Home</a>
+                    <a class="nav-link" href="support.html">Support</a>
+                    <a class="nav-link" href="faq.html" style="color: var(--orange-primary);">FAQ</a>
+                    <a class="nav-link" href="contact.html">Contact</a>
+                    <a class="cta-button" href="index.html">Back to App</a>
+                </div>
+
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+            </div>
+
+            <div class="mobile-menu" id="mobileMenu">
+                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link" href="support.html">Support</a>
+                <a class="nav-link" href="faq.html" style="color: var(--orange-primary);">FAQ</a>
+                <a class="nav-link" href="contact.html">Contact</a>
+                <a class="cta-button" href="index.html">Back to App</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <span style="color: var(--orange-primary);">FAQ</span>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1>Frequently Asked Questions</h1>
+            <p>Find answers to common questions about Lee University courses, payments, and learning.</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Search -->
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search FAQ..." onkeyup="searchFAQ()">
+            <button onclick="searchFAQ()">Search</button>
+        </div>
+
+        <!-- Getting Started -->
+        <div class="faq-category">
+            <h2>🚀 Getting Started</h2>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-header">
+                    <h3>How do I sign up for Lee University?</h3>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Simply create an account using your email and start with our free HTML essentials course. No credit card required! You can upgrade to paid courses whenever you're ready.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-header">
+                    <h3>What's the difference between free and paid courses?</h3>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Our free HTML course teaches complete basics with 5 topics and a final project. Paid courses unlock weekly modules with mentor access, assignment reviews, and priority support. Free courses are fully complete standalone courses.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-header">
+                    <h3>Can I preview a course before paying?</h3>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Yes! Start with our free HTML course to experience our teaching style. All course descriptions include detailed outlines so you know exactly what you'll learn. You can also contact us at 0708 623 801 to discuss any course.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-header">
+                    <h3>Do I need any prerequisites?</h3>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    No! All our courses start from absolute basics. Whether you're a complete beginner or have some experience, we've got the right course for you. Check course descriptions to find your level.
+                </div>
+            </div>
+        </div>
+
+        <!-- Payments & Billing -->
+        <div class="faq-category">
+            <h2>💳 Payments & Billing</h2>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-header">
+                    <h3>How does the weekly payment system work?</h3>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Instead of paying for entire courses upfront, you pay a small weekly fee (KES 300-1000) to continue learning. This way, you only pay for what you actually consume, making education more affordable.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-header">
+                    <h3>What payment methods do you accept?</h3>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    We accept M-Pesa (Kenya), PayPal, and international credit/debit cards. For M-Pesa payments or issues, call us at 0708 623 801 (call only when confused or on payment need).
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-header">
+                    <h3>When will I be charged?</h3>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Weekly charges occur on your enrollment day each week. For example, if you enroll on Monday, you'll be charged every Monday. You can view upcoming charges in your billing dashboard.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-header">
+                    <h3>Can I cancel my subscription anytime?</h3>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Absolutely! Cancel anytime through your dashboard settings. Your access continues until the end of your current billing week—no pro-rating or hidden fees. No cancellation fees ever.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-header">
+                    <h3>Do I get refunds?</h3>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    We stand behind our courses. If you're not satisfied after your first week, contact us at support@leeuniversity.com for a full refund, no questions asked.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-header">
+                    <h3>What if my payment fails?</h3>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    We'll send you email reminders. Your access remains active for 3 days after a failed payment. Update your payment method in your dashboard or call 0708 623 801 for help.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-header">
+                    <h3>Do you offer group or team discounts?</h3>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Yes! For groups of 5 or more students, we offer special pricing. Contact us at support@leeuniversity.com or call 0708 623 801 to discuss team plans.
+                </div>
+            </div>
+        </div>
+
+        <!-- Courses & Learning -->
+        <div class="faq-category">
+            <h2>🎓 Courses & Learning</h2>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-header">
+                    <h3>How long do I have access to course materials?</h3>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    While you're subscribed to a course, you have unlimited access to all materials. After canceling, you can download your notes and certificates for future reference, but won't access new content.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-header">
+                    <h3>Can I take multiple courses at once?</h3>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Absolutely! Many students take 2-3 courses simultaneously. Each course has a separate weekly subscription, so you can manage your learning journey your way.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-header">
+                    <h3>Do I get a certificate upon completion?</h3>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Yes! Completing all lessons and projects earns you a verified certificate that displays your achievement. You can share certificates on LinkedIn, resume, and portfolio.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-header">
+                    <h3>How long does each course take?</h3>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Most courses take 4-5 weeks to complete. Free HTML essentials takes 1-2 weeks for most students. You can learn at your own pace—take longer or finish faster, it's up to you!
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-header">
+                    <h3>Are courses self-paced or instructor-led?</h3>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    All courses are self-paced, so you learn on your schedule. Premium courses (KES 1000/week) include weekly live sessions and mentor chats. Free and standard courses are purely self-paced.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-header">
+                    <h3>What if I get stuck on a project?</h3>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Premium subscribers can ask instructors directly. All students can reach out via support@leeuniversity.com or call 0708 623 801. We're here to help you succeed!
+                </div>
+            </div>
+        </div>
+
+        <!-- Technical -->
+        <div class="faq-category">
+            <h2>📱 Technical & App</h2>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-header">
+                    <h3>Can I access courses on my phone?</h3>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Yes! Lee University is a PWA (Progressive Web App) that works on all devices—phones, tablets, and computers. It's fully responsive and optimized for mobile learning.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-header">
+                    <h3>How do I install the Lee University app?</h3>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Visit leeuniversity.com on your mobile device and look for the "Install" prompt in your browser. Or go to app settings and choose "Add to Home Screen." <a href="support/app-features.html">Learn detailed installation steps</a>.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-header">
+                    <h3>Can I use the app offline?</h3>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Yes! With our PWA, you can download lessons and study offline. Your progress syncs automatically when you reconnect to the internet. Perfect for studying anywhere, anytime.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-header">
+                    <h3>Which browsers are supported?</h3>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Lee University works on all modern browsers: Chrome, Firefox, Safari, Edge, and more. For the best PWA experience (offline features), use Chrome, Safari, or Edge.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-header">
+                    <h3>I'm having technical problems. What do I do?</h3>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    First, <a href="support/troubleshooting.html">check our troubleshooting guide</a>. If that doesn't help, contact support@leeuniversity.com or call 0708 623 801 with details about your issue.
+                </div>
+            </div>
+        </div>
+
+        <!-- Community & Support -->
+        <div class="faq-category">
+            <h2>🤝 Community & Support</h2>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-header">
+                    <h3>Is there a student community?</h3>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Yes! Join our community to connect with other learners, share projects, get feedback, and stay motivated. Premium subscribers get access to exclusive community channels.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-header">
+                    <h3>How can I contact support?</h3>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Multiple ways to reach us: 📧 Email: support@leeuniversity.com | 📞 Call (when confused or on payment need): 0708 623 801 | 💬 Live chat on our support page (Mon-Fri, 9AM-5PM EAT)
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-header">
+                    <h3>What's your response time?</h3>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Email support typically responds within 24 hours. Premium course members get priority support with responses in 2-4 hours. For urgent payment issues, call 0708 623 801.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-header">
+                    <h3>Can I request new courses?</h3>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Absolutely! We're always adding new courses based on student demand. Email your course requests to support@leeuniversity.com—we'd love to know what you want to learn!
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+                        <div style="background: linear-gradient(135deg, var(--orange-primary), var(--red-accent)); padding: 0.5rem; border-radius: 0.5rem;">
+                            <svg class="icon" viewBox="0 0 24 24" fill="white" style="width: 1.5rem; height: 1.5rem;">
+                                <path d="M12 3L1 9L12 15L21 10.09V17H23V9M5 13.18V17.18L12 21L19 17.18V13.18L12 17L5 13.18Z"/>
+                            </svg>
+                        </div>
+                        <div style="color: var(--orange-primary); font-weight: 600;">LEE UNIVERSITY</div>
+                    </div>
+                    <p style="color: var(--grey-tan); font-size: 0.9rem;">
+                        Learn real skills that make real money. From clueless to coded-up in weeks, not semesters.
+                    </p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="support.html">Support Center</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="support/troubleshooting.html">Troubleshooting</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html">Courses</a></li>
+                        <li><a href="index.html">Dashboard</a></li>
+                        <li><a href="index.html">Start Free Course</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Direct Contact</h3>
+                    <p style="color: var(--grey-tan); font-size: 0.9rem; margin-bottom: 0.5rem;">
+                        📞 Call only when confused or on payment need
+                    </p>
+                    <a href="tel:0708623801" style="color: var(--orange-primary); text-decoration: none; font-weight: 600;">0708 623 801</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 Lee University. Building the future, one skill at a time.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('active');
+        }
+
+        function toggleFAQ(element) {
+            const faqItem = element.closest('.faq-item');
+            const answer = faqItem.querySelector('.faq-answer');
+            const toggle = faqItem.querySelector('.faq-toggle');
+            
+            answer.classList.toggle('active');
+            toggle.classList.toggle('active');
+            faqItem.classList.toggle('active');
+        }
+
+        function searchFAQ() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('h3').textContent.toLowerCase();
+                const answer = item.querySelector('.faq-answer').textContent.toLowerCase();
+                
+                if (question.includes(searchTerm) || answer.includes(searchTerm) || searchTerm === '') {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Center - LEE UNIVERSITY</title>
+    <link rel="stylesheet" href="index.html" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --jet-black: #0a0a0a;
+            --dark-grey: #1a1a1a;
+            --medium-grey: #2a2a2a;
+            --grey-tan: #4a4a4a;
+            --light-tan: #8b8680;
+            --orange-primary: #ff6b35;
+            --orange-secondary: #ff8c42;
+            --red-accent: #dc2626;
+            --red-dark: #991b1b;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--jet-black);
+            color: #e5e5e5;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: rgba(10, 10, 10, 0.95);
+            border-bottom: 1px solid rgba(255, 107, 53, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .logo-icon {
+            background: linear-gradient(135deg, var(--orange-primary), var(--red-accent));
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            transition: transform 0.2s;
+        }
+
+        .logo:hover .logo-icon {
+            transform: scale(1.05);
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: var(--orange-primary);
+        }
+
+        .logo-subtext {
+            font-size: 0.75rem;
+            color: var(--orange-secondary);
+            opacity: 0.8;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--light-tan);
+            text-decoration: none;
+            transition: color 0.3s;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .nav-link:hover {
+            color: var(--orange-primary);
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, var(--orange-primary), var(--red-accent));
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--orange-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-top: 1px solid rgba(255, 107, 53, 0.2);
+            margin-top: 1rem;
+        }
+
+        .mobile-menu.active {
+            display: flex;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(220, 38, 38, 0.05));
+            border-bottom: 1px solid rgba(255, 107, 53, 0.2);
+            padding: 3rem 0;
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: var(--orange-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: var(--light-tan);
+            font-size: 1.1rem;
+        }
+
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .support-card {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.05), rgba(220, 38, 38, 0.03));
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            padding: 2rem;
+            border-radius: 1rem;
+            transition: all 0.3s;
+        }
+
+        .support-card:hover {
+            border-color: rgba(255, 107, 53, 0.5);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(255, 107, 53, 0.2);
+        }
+
+        .support-card-icon {
+            width: 3rem;
+            height: 3rem;
+            background-color: rgba(255, 107, 53, 0.15);
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .support-card h3 {
+            color: var(--orange-primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.25rem;
+        }
+
+        .support-card p {
+            color: var(--grey-tan);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--orange-primary);
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-link:hover {
+            gap: 0.75rem;
+        }
+
+        .contact-box {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.15), rgba(220, 38, 38, 0.1));
+            border: 1px solid rgba(255, 107, 53, 0.4);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .contact-box h2 {
+            color: var(--orange-primary);
+            margin-bottom: 1rem;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .contact-method {
+            padding: 1.5rem;
+            background: rgba(255, 107, 53, 0.05);
+            border-radius: 0.5rem;
+        }
+
+        .contact-method h3 {
+            color: var(--orange-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-method p {
+            color: var(--light-tan);
+        }
+
+        .contact-method a {
+            color: var(--orange-primary);
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+
+        .contact-method a:hover {
+            text-decoration: underline;
+        }
+
+        .faq-item {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.05), rgba(220, 38, 38, 0.03));
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .faq-item:hover {
+            border-color: rgba(255, 107, 53, 0.5);
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.2);
+        }
+
+        .faq-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-header h3 {
+            color: var(--orange-primary);
+            font-size: 1.1rem;
+        }
+
+        .faq-toggle {
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .faq-toggle.active {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            display: none;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 107, 53, 0.2);
+            color: var(--light-tan);
+            line-height: 1.8;
+        }
+
+        .faq-answer.active {
+            display: block;
+        }
+
+        footer {
+            background-color: var(--dark-grey);
+            border-top: 1px solid rgba(255, 107, 53, 0.2);
+            margin-top: 4rem;
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--orange-primary);
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: var(--grey-tan);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .footer-links a:hover {
+            color: var(--orange-primary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 107, 53, 0.2);
+            padding-top: 1.5rem;
+            text-align: center;
+            color: var(--grey-tan);
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb {
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--grey-tan);
+        }
+
+        .breadcrumb a {
+            color: var(--grey-tan);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--orange-primary);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--orange-primary), var(--red-accent));
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .page-header h1 {
+                font-size: 1.75rem;
+            }
+
+            .support-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="nav-container">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <svg class="icon" viewBox="0 0 24 24" fill="white" style="width: 1.5rem; height: 1.5rem;">
+                            <path d="M12 3L1 9L12 15L21 10.09V17H23V9M5 13.18V17.18L12 21L19 17.18V13.18L12 17L5 13.18Z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="logo-text">LEE UNIVERSITY</div>
+                        <div class="logo-subtext">uture-proof skills for the generation that refuses to settle</div>
+                    </div>
+                </a>
+
+                <div class="nav-links">
+                    <a class="nav-link" href="index.html">Home</a>
+                    <a class="nav-link" href="support.html" style="color: var(--orange-primary);">Support</a>
+                    <a class="nav-link" href="faq.html">FAQ</a>
+                    <a class="nav-link" href="contact.html">Contact</a>
+                    <a class="cta-button" href="index.html">Back to App</a>
+                </div>
+
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+            </div>
+
+            <div class="mobile-menu" id="mobileMenu">
+                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link" href="support.html" style="color: var(--orange-primary);">Support</a>
+                <a class="nav-link" href="faq.html">FAQ</a>
+                <a class="nav-link" href="contact.html">Contact</a>
+                <a class="cta-button" href="index.html">Back to App</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="container">
+        <div class="breadcrumb" style="margin-top: 1.5rem;">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <span style="color: var(--orange-primary);">Support Center</span>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1>Support Center</h1>
+            <p>We're here to help you get the most out of your learning journey at Lee University.</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Quick Support -->
+        <div class="support-grid">
+            <div class="support-card">
+                <div class="support-card-icon">💡</div>
+                <h3>Getting Started</h3>
+                <p>New to Lee University? Learn how to set up your account and start your first course.</p>
+                <a href="support/getting-started.html" class="btn-link">Learn More →</a>
+            </div>
+
+            <div class="support-card">
+                <div class="support-card-icon">💳</div>
+                <h3>Payment & Billing</h3>
+                <p>Questions about weekly payments, M-Pesa integration, or billing issues?</p>
+                <a href="support/billing.html" class="btn-link">View Details →</a>
+            </div>
+
+            <div class="support-card">
+                <div class="support-card-icon">🐛</div>
+                <h3>Troubleshooting</h3>
+                <p>Technical issues? We'll help you fix common problems and errors.</p>
+                <a href="support/troubleshooting.html" class="btn-link">Get Help →</a>
+            </div>
+
+            <div class="support-card">
+                <div class="support-card-icon">🎓</div>
+                <h3>Course Help</h3>
+                <p>Need assistance with course materials, projects, or assignments?</p>
+                <a href="support/course-help.html" class="btn-link">Find Answers →</a>
+            </div>
+
+            <div class="support-card">
+                <div class="support-card-icon">📱</div>
+                <h3>App Features</h3>
+                <p>Learn about our PWA features and how to install the Lee University app.</p>
+                <a href="support/app-features.html" class="btn-link">Explore →</a>
+            </div>
+
+            <div class="support-card">
+                <div class="support-card-icon">🤝</div>
+                <h3>Community</h3>
+                <p>Connect with other students, share projects, and grow together.</p>
+                <a href="support/community.html" class="btn-link">Join Us →</a>
+            </div>
+        </div>
+
+        <!-- Contact Section -->
+        <div class="contact-box">
+            <h2>Need Immediate Assistance?</h2>
+            <p style="color: var(--light-tan); margin-bottom: 1rem;">
+                Can't find what you're looking for? Get in touch with our support team directly.
+            </p>
+
+            <div class="contact-info">
+                <div class="contact-method">
+                    <h3>📞 Direct Call</h3>
+                    <p>Call only when confused or on payment need</p>
+                    <a href="tel:0708623801">0708 623 801</a>
+                </div>
+
+                <div class="contact-method">
+                    <h3>📧 Email Support</h3>
+                    <p>We typically respond within 24 hours</p>
+                    <a href="mailto:support@leeuniversity.com">support@leeuniversity.com</a>
+                </div>
+
+                <div class="contact-method">
+                    <h3>💬 Live Chat</h3>
+                    <p>Available Monday-Friday, 9AM-5PM EAT</p>
+                    <a href="contact.html">Start Chat</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Preview -->
+        <section style="margin-bottom: 3rem;">
+            <h2 style="color: var(--orange-primary); margin-bottom: 1.5rem;">Popular Questions</h2>
+            
+            <div class="faq-item">
+                <div class="faq-header" onclick="toggleFAQ(this)">
+                    <h3>How do I pay for courses?</h3>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    We accept M-Pesa, PayPal, and international cards. Weekly payments are processed automatically. You can manage your payment methods in your dashboard settings.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-header" onclick="toggleFAQ(this)">
+                    <h3>Can I cancel my subscription anytime?</h3>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Yes! You can cancel your subscription at any time through your dashboard. No questions asked. Your access will remain active until the end of your current billing week.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-header" onclick="toggleFAQ(this)">
+                    <h3>Do I get a certificate after completing a course?</h3>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Absolutely! Upon completing all lessons and projects, you'll receive a verified certificate that you can share on LinkedIn and your resume.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-header" onclick="toggleFAQ(this)">
+                    <h3>Can I access courses offline?</h3>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    With our PWA app, you can download course materials and access them offline. <a href="support/app-features.html" style="color: var(--orange-primary); text-decoration: underline;">Learn how to set this up.</a>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="faq.html" class="btn-primary">View All FAQs →</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+                        <div style="background: linear-gradient(135deg, var(--orange-primary), var(--red-accent)); padding: 0.5rem; border-radius: 0.5rem;">
+                            <svg class="icon" viewBox="0 0 24 24" fill="white" style="width: 1.5rem; height: 1.5rem;">
+                                <path d="M12 3L1 9L12 15L21 10.09V17H23V9M5 13.18V17.18L12 21L19 17.18V13.18L12 17L5 13.18Z"/>
+                            </svg>
+                        </div>
+                        <div style="color: var(--orange-primary); font-weight: 600;">LEE UNIVERSITY</div>
+                    </div>
+                    <p style="color: var(--grey-tan); font-size: 0.9rem;">
+                        Learn real skills that make real money. From clueless to coded-up in weeks, not semesters.
+                    </p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="support.html">Support Center</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="support/troubleshooting.html">Troubleshooting</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html">Courses</a></li>
+                        <li><a href="index.html">Dashboard</a></li>
+                        <li><a href="index.html">Start Free Course</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Direct Contact</h3>
+                    <p style="color: var(--grey-tan); font-size: 0.9rem; margin-bottom: 0.5rem;">
+                        📞 Call only when confused or on payment need
+                    </p>
+                    <a href="tel:0708623801" style="color: var(--orange-primary); text-decoration: none; font-weight: 600;">0708 623 801</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 Lee University. Building the future, one skill at a time.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('active');
+        }
+
+        function toggleFAQ(element) {
+            const faqItem = element.closest('.faq-item');
+            const answer = faqItem.querySelector('.faq-answer');
+            const toggle = faqItem.querySelector('.faq-toggle');
+            
+            answer.classList.toggle('active');
+            toggle.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
